@@ -1,0 +1,168 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+/* Pengaturan Global */
+* {
+  margin: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  background: #17122a !important;
+  font-family: "Poppins", sans-serif;
+  color: #17122a;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h1.display-4 {
+  color: white;
+  font-weight: 700;
+}
+
+/* 1. Tombol */
+#findGameBtn,
+#playAgainBtn {
+  width: 100%;
+  max-width: 235px;
+  background: #0a0519;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s background;
+  color: white;
+  border-color: #0a0519;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#findGameBtn:hover {
+  background: #2e1b63;
+  border-color: #2e1b63;
+  color: white;
+}
+
+/* Tombol Main Lagi */
+#playAgainBtn {
+  background: #0a0519;
+  border-color: #0a0519;
+  display: none; /* Tersembunyi */
+}
+#playAgainBtn:hover {
+  background: #2e1b63;
+  border-color: #2e1b63;
+}
+
+/* Input Nama */
+#nameInput {
+  background-color: #0a0519;
+  color: white;
+  border: 1px solid #2a2343;
+  border-radius: 12px;
+  max-width: 350px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+#nameInput:focus {
+  background-color: #0a0519;
+  color: white;
+  border-color: #a737ff;
+  box-shadow: 0 0 0 0.25rem rgba(167, 55, 255, 0.25);
+}
+#nameInput::placeholder {
+  color: #8d8d8d;
+}
+
+/* 2. Kotak Status */
+#status {
+  background-color: #0a0519;
+  color: #cccccc;
+  border: none;
+  border-radius: 12px;
+  font-weight: 500;
+  max-width: 350px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Info Pemain & Skor */
+#playerInfo {
+  display: none; /* Tersembunyi (tampil saat game) */
+  justify-content: space-around;
+  color: white;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.player-card {
+  background: #0a0519;
+  padding: 10px 20px;
+  border-radius: 12px;
+  width: 48%;
+  transition: border 0.3s;
+  border: 2px solid transparent;
+}
+.player-card.active {
+  border: 2px solid #a737ff; /* Sorot giliran pemain */
+}
+.player-card h3 {
+  font-size: 1.1rem; /* Ukuran nama */
+  font-weight: 600;
+  margin-bottom: 0;
+}
+.player-card .score {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.player-card .symbol-x {
+  color: #1892ea;
+}
+.player-card .symbol-o {
+  color: #a737ff;
+}
+
+/* 3. Board */
+#board {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 70px);
+  grid-template-rows: repeat(3, 70px);
+  gap: 12px;
+  margin-top: 5px;
+}
+
+#board .cell {
+  background: #0a0519;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s background;
+  color: white;
+}
+
+#board .cell:hover {
+  background: #2a2343;
+}
+
+.cell.x {
+  color: #1892ea;
+}
+
+.cell.o {
+  color: #a737ff;
+}
